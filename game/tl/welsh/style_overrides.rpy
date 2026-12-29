@@ -1,16 +1,28 @@
-# Welsh Font Overrides, Startup Language Prompt & Settings Toggle (Cymraeg / English)
+# Welsh Font Fallbacks, Startup Language Prompt & Settings Toggle (Cymraeg / English)
+
+init python:
+    def make_welsh_font(base_font):
+        return (
+            FontGroup()
+            .add(base_font, 0x0000, 0x007F)
+            .add("gui/font/Aller_Rg.ttf", 0x0080, 0x1EFF)
+            .add(base_font, 0x0000, 0xFFFF)
+        )
+
+    if "welsh_ui_overlays" not in config.overlay_screens:
+        config.overlay_screens.append("welsh_ui_overlays")
 
 translate welsh style sayori_text:
-    font "tl/welsh/fonts/s1_welsh.ttf"
+    font make_welsh_font("gui/font/s1.ttf")
 
 translate welsh style natsuki_text:
-    font "tl/welsh/fonts/n1_welsh.ttf"
+    font make_welsh_font("gui/font/n1.ttf")
 
 translate welsh style yuri_text:
-    font "tl/welsh/fonts/y1_welsh.ttf"
+    font make_welsh_font("gui/font/y1.ttf")
 
 translate welsh style monika_text:
-    font "tl/welsh/fonts/m1_welsh.ttf"
+    font make_welsh_font("gui/font/m1.ttf")
 
 default welsh_prompt_shown = False
 
@@ -78,7 +90,7 @@ screen welsh_language_notice():
                 textbutton _("Iawn / OK"):
                     action Hide("welsh_language_notice")
 
-# 3. Settings Screen Language Toggle (so Settings actually lets them switch!)
+# 3. Settings Screen Language Toggle
 style welsh_lang_button is radio_button:
     properties gui.button_properties("radio_button")
     left_padding 36
@@ -126,8 +138,5 @@ screen welsh_ui_overlays():
                         text_style "welsh_lang_button_text"
                         action Language("welsh")
 
-init python:
-    if "welsh_ui_overlays" not in config.overlay_screens:
-        config.overlay_screens.append("welsh_ui_overlays")
 
 
