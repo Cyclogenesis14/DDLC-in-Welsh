@@ -1,4 +1,4 @@
-Act 1 - Day 1 Opening (script-ch0.rpy — South Walian / S4C style)
+# Act 1 Day 1
 
 translate welsh ch0_main_1f9b9870:
 
