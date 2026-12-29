@@ -1,0 +1,38 @@
+probably do this in fontforge import fontforge
+
+font = fontforge.activeFont()
+
+# All Welsh accented characters (uppercase & lowercase)
+welsh_codepoints = [
+    # Circumflex (tô bach)
+    0x00C2, 0x00E2, # Â â
+    0x00CA, 0x00EA, # Ê ê
+    0x00CE, 0x00EE, # Î î
+    0x00D4, 0x00F4, # Ô ô
+    0x00DB, 0x00FB, # Û û
+    0x0174, 0x0175, # Ŵ ŵ
+    0x0176, 0x0177, # Ŷ ŷ
+    # Diaeresis (didolnod)
+    0x00C4, 0x00E4, # Ä ä
+    0x00CB, 0x00EB, # Ë ë
+    0x00CF, 0x00EF, # Ï ï
+    0x00D6, 0x00F6, # Ö ö
+    0x00DC, 0x00FC, # Ü ü
+    0x1E84, 0x1E85, # Ẅ ẅ
+    0x0178, 0x00FF, # Ÿ ÿ
+    # Grave & Acute (just in case)
+    0x00C0, 0x00E0, 0x00C1, 0x00E1, # À à Á á
+    0x00C8, 0x00E8, 0x00C9, 0x00E9, # È è É é
+    0x00CC, 0x00EC, 0x00CD, 0x00ED, # Ì ì Í í
+    0x00D2, 0x00F2, 0x00D3, 0x00F3, # Ò ò Ó ó
+    0x00D9, 0x00F9, 0x00DA, 0x00FA, # Ù ù Ú ú
+    0x1E80, 0x1E81, 0x1E82, 0x1E83, # Ẁ ẁ Ẃ ẃ
+    0x1EF2, 0x1EF3, 0x00DD, 0x00FD, # Ỳ ỳ Ý ý
+]
+
+for cp in welsh_codepoints:
+    glyph = font.createChar(cp)
+    if not glyph.isWorthOutputting():
+        glyph.build()
+
+font.save("welsh_patched.sfd")
