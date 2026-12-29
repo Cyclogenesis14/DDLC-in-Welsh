@@ -1,4 +1,4 @@
-# Welsh Handwriting Diacritics, Startup Language Prompt & Settings Toggle (No External Files!)
+# Welsh Handwriting Diacritics (Dialogue + Poems), Startup Prompt & Settings Toggle
 
 init python:
     WELSH_CIRCUMFLEX_MAP = {
@@ -6,8 +6,13 @@ init python:
         "Â": "A", "Ê": "E", "Î": "I", "Ô": "O", "Û": "U", "Ŵ": "W", "Ŷ": "Y",
     }
 
-    # Custom text tag: draws the font's own '^' floating directly over the base letter
-    def welsh_handwriting_tag(tag, argument, contents):
+    WELSH_DIAERESIS_MAP = {
+        "ä": "a", "ë": "e", "ï": "i", "ö": "o", "ü": "u", "ẅ": "w", "ÿ": "y",
+        "Ä": "A", "Ë": "E", "Ï": "I", "Ö": "O", "Ü": "U", "Ẅ": "W", "Ÿ": "Y",
+    }
+
+    # Renders the font's own '^' floating above the base letter in the character's handwriting
+    def welsh_hat_tag(tag, argument, contents):
         result = []
         for kind, text in contents:
             if kind == renpy.TEXT_TEXT:
@@ -25,41 +30,67 @@ init python:
                 result.append((kind, text))
         return result
 
-    config.custom_text_tags["hat"] = welsh_handwriting_tag
+    # Renders the font's own '..' floating above the base letter (for words like mwncïod)
+    def welsh_dots_tag(tag, argument, contents):
+        result = []
+        for kind, text in contents:
+            if kind == renpy.TEXT_TEXT:
+                for ch in text:
+                    is_upper = ch.isupper()
+                    y_offset = -14 if is_upper else -9
+                    result.append((renpy.TEXT_TAG, "size=-5"))
+                    result.append((renpy.TEXT_TAG, "ypos={}".format(y_offset)))
+                    result.append((renpy.TEXT_TEXT, ".."))
+                    result.append((renpy.TEXT_TAG, "/ypos"))
+                    result.append((renpy.TEXT_TAG, "/size"))
+                    result.append((renpy.TEXT_TAG, "space=-8"))
+                    result.append((renpy.TEXT_TEXT, ch))
+            else:
+                result.append((kind, text))
+        return result
 
-    # Automatically converts â, ê, î, ô, û, ŵ, ŷ into {hat}a{/hat} at runtime
-    _old_say_filter = config.say_menu_text_filter
+    config.custom_text_tags["hat"] = welsh_hat_tag
+    config.custom_text_tags["dots"] = welsh_dots_tag
 
-    def inject_welsh_hats(s):
-        if _old_say_filter:
-            s = _old_say_filter(s)
+    # Global text filter: catches dialogue, choices, AND screen poem text automatically
+    _old_replace_text = config.replace_text
+
+    def inject_welsh_diacritics(s):
+        if _old_replace_text:
+            s = _old_replace_text(s)
         if _preferences.language != "welsh" or not s:
             return s
         out = []
         for ch in s:
             if ch in WELSH_CIRCUMFLEX_MAP:
                 out.append("{hat}" + WELSH_CIRCUMFLEX_MAP[ch] + "{/hat}")
+            elif ch in WELSH_DIAERESIS_MAP:
+                out.append("{dots}" + WELSH_DIAERESIS_MAP[ch] + "{/dots}")
             else:
                 out.append(ch)
         return "".join(out)
 
-    config.say_menu_text_filter = inject_welsh_hats
+    config.replace_text = inject_welsh_diacritics
 
     if "welsh_ui_overlays" not in config.overlay_screens:
         config.overlay_screens.append("welsh_ui_overlays")
 
-# Keep each girl's original handwriting font intact!
+# Keep each girl's original handwriting font intact (plus extra line spacing for tall accents)
 translate welsh style sayori_text:
     font "gui/font/s1.ttf"
+    line_spacing 4
 
 translate welsh style natsuki_text:
     font "gui/font/n1.ttf"
+    line_spacing 4
 
 translate welsh style yuri_text:
     font "gui/font/y1.ttf"
+    line_spacing 4
 
 translate welsh style monika_text:
     font "gui/font/m1.ttf"
+    line_spacing 4
 
 default persistent.welsh_prompt_shown = False
 
@@ -174,4 +205,5 @@ screen welsh_ui_overlays():
                         style "welsh_lang_button"
                         text_style "welsh_lang_button_text"
                         action Language("welsh")
+
 
