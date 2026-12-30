@@ -1,7 +1,15 @@
-# Welsh Font Fallbacks, Startup Language Prompt & Settings Toggle (Cymraeg / English)
+# Welsh Font Fallbacks, Startup Language Prompt & Settings Toggle
+# Cymraeg / English
 
 init python:
+
     def make_welsh_font(base_font):
+        # Older Ren'Py builds without FontGroup use Aller for Welsh text.
+        try:
+            FontGroup
+        except NameError:
+            return "gui/font/Aller_Rg.ttf"
+
         return (
             FontGroup()
             .add(base_font, 0x0000, 0x007F)
@@ -9,8 +17,16 @@ init python:
             .add(base_font, 0x0000, 0xFFFF)
         )
 
-    if "welsh_ui_overlays" not in config.overlay_screens:
-        config.overlay_screens.append("welsh_ui_overlays")
+    # Ren'Py 6.99 hides overlay screens in menus, so show ours
+    # at the start of each interaction instead.
+    def show_welsh_ui():
+        if not renpy.get_screen("welsh_ui_overlays"):
+            renpy.show_screen("welsh_ui_overlays")
+
+    config.interact_callbacks.append(show_welsh_ui)
+
+
+# Welsh character dialogue fonts.
 
 translate welsh style sayori_text:
     font make_welsh_font("gui/font/s1.ttf")
@@ -24,10 +40,11 @@ translate welsh style yuri_text:
 translate welsh style monika_text:
     font make_welsh_font("gui/font/m1.ttf")
 
-default welsh_prompt_shown = False
 
-# 1. Initial Startup Language Prompt
+# 1. Initial startup language prompt.
+
 screen welsh_language_prompt():
+
     modal True
     zorder 200
 
@@ -37,8 +54,8 @@ screen welsh_language_prompt():
 
     frame:
         vbox:
-            xalign .5
-            yalign .5
+            xalign 0.5
+            yalign 0.5
             spacing 30
 
             label _("Hoffech chi chwarae yn y Gymraeg?\nWould you like to play in Welsh?"):
@@ -51,22 +68,25 @@ screen welsh_language_prompt():
 
                 textbutton _("Ie / Yes"):
                     action [
-                        SetVariable("welsh_prompt_shown", True),
+                        SetField(persistent, "welsh_prompt_shown", True),
                         Hide("welsh_language_prompt"),
-                        Language("welsh"),
-                        Show("welsh_language_notice")
+                        Show("welsh_language_notice"),
+                        Language("welsh")
                     ]
 
                 textbutton _("Na / No"):
                     action [
-                        SetVariable("welsh_prompt_shown", True),
+                        SetField(persistent, "welsh_prompt_shown", True),
                         Hide("welsh_language_prompt"),
-                        Language(None),
-                        Show("welsh_language_notice")
+                        Show("welsh_language_notice"),
+                        Language(None)
                     ]
 
-# 2. Secondary Info Popup ("You can change this any time in Settings.")
+
+# 2. Secondary information popup.
+
 screen welsh_language_notice():
+
     modal True
     zorder 201
 
@@ -76,8 +96,8 @@ screen welsh_language_notice():
 
     frame:
         vbox:
-            xalign .5
-            yalign .5
+            xalign 0.5
+            yalign 0.5
             spacing 30
 
             label _("Gallwch newid hyn unrhyw bryd yn y Gosodiadau.\nYou can change this any time in Settings."):
@@ -90,14 +110,18 @@ screen welsh_language_notice():
                 textbutton _("Iawn / OK"):
                     action Hide("welsh_language_notice")
 
-# 3. Settings Screen Language Toggle
+
+# 3. Settings screen language toggle.
+
 style welsh_lang_button is radio_button:
     properties gui.button_properties("radio_button")
     left_padding 36
     top_padding 6
     bottom_padding 6
-    hover_sound gui.hover_sound
-    activate_sound gui.button_sound
+
+    # Inherit the original DDLC radio-button sounds.
+    # Do not reference the undefined gui.button_sound.
+
 
 style welsh_lang_button_text is radio_button_text:
     properties gui.button_text_properties("radio_button")
@@ -108,35 +132,47 @@ style welsh_lang_button_text is radio_button_text:
     selected_color "#bb5599"
     outlines []
 
+
 style welsh_lang_label_text is pref_label_text:
     font "gui/font/RifficFree-Bold.ttf"
     size 24
     color "#ffffff"
     outlines [(2, "#bb5599", 0, 0)]
 
+
+# 4. Welsh interface overlay.
+
 screen welsh_ui_overlays():
+
     zorder 100
-    if renpy.get_screen("main_menu") and not welsh_prompt_shown:
+
+    # Show the language prompt once on the main menu.
+    if renpy.get_screen("main_menu") and not persistent.welsh_prompt_shown:
         timer 0.05 action Show("welsh_language_prompt")
 
+    # Show the language selector in Preferences.
     if renpy.get_screen("preferences"):
+
         frame:
             background None
             xpos 860
             ypos 555
+
             vbox:
                 spacing 6
-                text _("Iaith / Language") style "welsh_lang_label_text"
+
+                text _("Iaith / Language"):
+                    style "welsh_lang_label_text"
+
                 hbox:
                     spacing 16
+
                     textbutton "English":
                         style "welsh_lang_button"
                         text_style "welsh_lang_button_text"
                         action Language(None)
+
                     textbutton "Cymraeg":
                         style "welsh_lang_button"
                         text_style "welsh_lang_button_text"
                         action Language("welsh")
-
-
-
