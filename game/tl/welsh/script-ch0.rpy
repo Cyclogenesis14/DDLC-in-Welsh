@@ -170,8 +170,6 @@ translate welsh ch0_main_9b1e4d83:
 # s "It's the Literature Club! We're really short on members right now, and I'd love for you to come check it out!"
 s "Y Clwb Llenyddiaeth yw e! Dŷn ni'n fyr iawn o aelodau ar hyn o bryd, a byddwn i wrth fy modd petaset ti'n dod i edrych arno!"
 
-Act 1 - Day 1 (Natsuki's cat cupcakes & Monika explaining the club)
-
 translate welsh ch0_main_4e5f6a11:
 
 # mc "W-Wait... Monika?!"
@@ -256,8 +254,6 @@ translate welsh ch0_main_0c1d2e77:
 
 # n "Hey, manga IS literature!"
 n "Hei, MAE manga yn llenyddiaeth!"
-
-Act 1 - Day 1 Ending (MC joins the club & Monika assigns the first poem — South Walian style)
 
 translate welsh ch0_main_1d2e3f88:
 
