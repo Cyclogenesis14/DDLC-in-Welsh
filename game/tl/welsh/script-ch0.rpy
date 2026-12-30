@@ -55,8 +55,6 @@ translate welsh ch0_main_b72a5c32:
 # mc "Maybe, but only because I decided to stop and wait for you."
 mc "Efallai, ond dim ond achos i fi benderfynu stopio ac aros amdanat ti."
 
-Act 1 - Day 1 (Sayori pitches the Literature Club)
-
 translate welsh ch0_main_3e8a1b12:
 
 # s "You're so mean, [player]!"
