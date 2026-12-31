@@ -17,7 +17,7 @@ An unofficial fan translation mod bringing Team Salvato's *Doki Doki Literature 
 - [ ] **Act 2** (`script-ch20` – `script-ch23`)
 - [ ] **Act 3** (`script-ch30`)
 - [ ] **Act 4 a'r Diweddglo / Act 4 & Endings** (`script-ch40`, `credits.rpy`)
-- [ ] **Cerddi a Gêm Geiriau / Poems & Poem Minigame** (`poemwords.txt`, `script-poemresponses.rpy`)
+- [x] **Cerddi a Gêm Geiriau / Poems & Poem Minigame** (`poemwords.txt`, `script-poemresponses.rpy`)
 - [ ] **Ffontiau Cymraeg / Patched Welsh Fonts** (`tools/patch_welsh_fonts.py`)
 
 ---
