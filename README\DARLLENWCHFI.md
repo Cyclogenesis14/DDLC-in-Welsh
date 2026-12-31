@@ -1,3 +1,7 @@
+# THIS MOD IS CURRENTLY UNFINISHED - DOWNLOADING WILL CAUSE THE GAME TO ONLY TRANSLATE THE GUI TO WELSH!!!!!
+
+
+
 # Clwb Llenyddiaeth Doki Doki! — Cyfieithiad Cymraeg
 ### Doki Doki Literature Club! — Welsh Translation Mod
 
